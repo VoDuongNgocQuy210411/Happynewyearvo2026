@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="website icon" href="pa.jpg">
+  <title>HAPPY NEW YEAR VỢ YÊU!!! 🎉</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; min-height: 100vh; color: white; transition: all 0.6s; }
+
+    #quiz-container {
+      max-width: 720px;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96c93d);
+      background-size: 400% 400%;
+      animation: gradientBG 12s ease infinite;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    @keyframes gradientBG { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+    h1 { text-align: center; margin-bottom: 30px; font-size: 2.8rem; text-shadow: 0 0 20px #fff, 0 0 30px #ff00de; animation: glow 2s infinite alternate; }
+
+    @keyframes glow { from { text-shadow: 0 0 10px #fff, 0 0 20px #ff00de; } to { text-shadow: 0 0 20px #fff, 0 0 40px #00ffff, 0 0 60px #ff00de; } }
+
+    .question { margin: 30px 0; padding: 25px; background: rgba(255,255,255,0.15); border-radius: 15px; backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.3); }
+
+    .question h3 { margin-bottom: 15px; font-size: 1.4rem; }
+
+    label { display: block; margin: 12px 0; padding: 12px; background: rgba(0,0,0,0.2); border-radius: 10px; cursor: pointer; transition: all 0.3s; }
+
+    label:hover { background: rgba(255,255,255,0.3); transform: translateX(10px); }
+
+    button { display: block; margin: 40px auto; padding: 18px 60px; font-size: 1.5rem; background: linear-gradient(45deg, #ff00cc, #3333ff); border: none; border-radius: 50px; color: white; cursor: pointer; box-shadow: 0 10px 30px rgba(255,0,200,0.6); transition: all 0.4s; }
+
+    button:hover { transform: scale(1.15) rotate(5deg); box-shadow: 0 15px 40px rgba(255,0,100,0.8); }
+
+    #result { text-align: center; font-size: 2rem; margin-top: 30px; font-weight: bold; text-shadow: 0 0 15px gold; }
+
+    #celebration {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #f093fb, #6fa3ef, #00ffea, #ffdd00);
+      background-size: 600% 600%;
+      animation: rainbow 18s ease infinite;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      z-index: 999;
+    }
+
+    @keyframes rainbow { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+
+    #celeb-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 80px 20px 150px;
+      min-height: 100vh;
+    }
+
+    #celeb-content h1 { font-size: 5rem; margin-bottom: 30px; animation: bounce 2s infinite, glow 1.5s infinite alternate; }
+
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+
+    .ready-wish {
+      max-width: 900px;
+      margin: 0 auto 50px;
+      padding: 40px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 30px;
+      border: 2px solid #fff;
+      backdrop-filter: blur(10px);
+      font-size: 1.5rem;
+      line-height: 1.8;
+      text-shadow: 0 0 12px rgba(0,0,0,0.4);
+      animation: float 8s infinite ease-in-out;
+    }
+
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(2deg); } }
+
+    .fireworks { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+
+    /* Responsive cho mobile */
+    @media (max-width: 600px) {
+      #celeb-content h1 { font-size: 3.5rem; }
+      .ready-wish { padding: 25px; font-size: 1.3rem; }
+      button { padding: 15px 40px; font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="quiz-container">
+  <h1>Trắc Nghiệm Thử Thách 🎓🔥<br>Năm Mới</h1>
+
+  <form id="quiz-form">
+    <!-- Câu 1 Toán (dạng phương trình bậc 2 - phổ biến HN, HCM) -->
+    <div class="question">
+      <h3>1. Phương trình x² - 8x + 15 = 0 có nghiệm là?</h3>
+      <label><input type="radio" name="q1" value="1"> x = 3 và x = 5</label>
+      <label><input type="radio" name="q1" value="0"> x = 2 và x = 6</label>
+      <label><input type="radio" name="q1" value="0"> x = -3 và x = -5</label>
+      <label><input type="radio" name="q1" value="0"> Không nghiệm thực</label>
+    </div>
+
+    <!-- Câu 2 Anh (thì hiện tại hoàn thành - dạng hay gặp) -->
+    <div class="question">
+      <h3>2. She ___ in this school since 2018.</h3>
+      <label><input type="radio" name="q2" value="1"> has taught</label>
+      <label><input type="radio" name="q2" value="0"> teaches</label>
+      <label><input type="radio" name="q2" value="0"> taught</label>
+      <label><input type="radio" name="q2" value="0"> is teaching</label>
+    </div>
+
+    <!-- Câu 3 Toán (diện tích tam giác - cơ bản) -->
+    <div class="question">
+      <h3>3. Diện tích tam giác có đáy 10 cm, chiều cao 8 cm là?</h3>
+      <label><input type="radio" name="q3" value="1"> 40 cm²</label>
+      <label><input type="radio" name="q3" value="0"> 80 cm²</label>
+      <label><input type="radio" name="q3" value="0"> 18 cm²</label>
+      <label><input type="radio" name="q3" value="0"> 90 cm²</label>
+    </div>
+
+    <!-- Câu 4 Anh (quá khứ đơn) -->
+    <div class="question">
+      <h3>4. Yesterday, I ___ my old friend at the supermarket.</h3>
+      <label><input type="radio" name="q4" value="1"> met</label>
+      <label><input type="radio" name="q4" value="0"> meet</label>
+      <label><input type="radio" name="q4" value="0"> meets</label>
+      <label><input type="radio" name="q4" value="0"> meeting</label>
+    </div>
+
+    <!-- Câu 5 Toán (sin, cos cơ bản) -->
+    <div class="question">
+      <h3>5. sin 60° bằng?</h3>
+      <label><input type="radio" name="q5" value="1"> √3/2</label>
+      <label><input type="radio" name="q5" value="0"> 1/2</label>
+      <label><input type="radio" name="q5" value="0"> 1</label>
+      <label><input type="radio" name="q5" value="0"> √2/2</label>
+    </div>
+
+    <!-- Câu 6 Anh (mệnh đề quan hệ) -->
+    <div class="question">
+      <h3>6. The book ___ is on the table is very interesting.</h3>
+      <label><input type="radio" name="q6" value="1"> which / that</label>
+      <label><input type="radio" name="q6" value="0"> who</label>
+      <label><input type="radio" name="q6" value="0"> where</label>
+      <label><input type="radio" name="q6" value="0"> when</label>
+    </div>
+
+    <!-- Câu 7 Toán (hằng đẳng thức) -->
+    <div class="question">
+      <h3>7. (a - b)² = ?</h3>
+      <label><input type="radio" name="q7" value="1"> a² - 2ab + b²</label>
+      <label><input type="radio" name="q7" value="0"> a² + 2ab + b²</label>
+      <label><input type="radio" name="q7" value="0"> a² - b²</label>
+      <label><input type="radio" name="q7" value="0"> a² + b²</label>
+    </div>
+
+    <!-- Câu 8 Anh (so sánh hơn) -->
+    <div class="question">
+      <h3>8. This test is ___ than the last one.</h3>
+      <label><input type="radio" name="q8" value="1"> more difficult</label>
+      <label><input type="radio" name="q8" value="0"> difficult</label>
+      <label><input type="radio" name="q8" value="0"> most difficult</label>
+      <label><input type="radio" name="q8" value="0"> difficulter</label>
+    </div>
+
+    <!-- Câu 9 Toán (góc nội tiếp) -->
+    <div class="question">
+      <h3>9. Góc nội tiếp chắn nửa đường tròn bằng?</h3>
+      <label><input type="radio" name="q9" value="1"> 90°</label>
+      <label><input type="radio" name="q9" value="0"> 180°</label>
+      <label><input type="radio" name="q9" value="0"> 45°</label>
+      <label><input type="radio" name="q9" value="0"> 60°</label>
+    </div>
+
+    <!-- Câu 10 Anh (câu điều kiện loại 1) -->
+    <div class="question">
+      <h3>10. If it ___ tomorrow, we will stay home.</h3>
+      <label><input type="radio" name="q10" value="1"> rains</label>
+      <label><input type="radio" name="q10" value="0"> rain</label>
+      <label><input type="radio" name="q10" value="0"> rained</label>
+      <label><input type="radio" name="q10" value="0"> will rain</label>
+    </div>
+
+    <!-- Câu 11 Toán (hàm số bậc 2) -->
+    <div class="question">
+      <h3>11. Đỉnh của parabol y = x² - 4x + 3 là?</h3>
+      <label><input type="radio" name="q11" value="1"> (2; -1)</label>
+      <label><input type="radio" name="q11" value="0"> (4; 3)</label>
+      <label><input type="radio" name="q11" value="0"> (-2; -1)</label>
+      <label><input type="radio" name="q11" value="0"> (2; 1)</label>
+    </div>
+
+    <!-- Câu 12 Anh (câu hỏi đuôi) -->
+    <div class="question">
+      <h3>12. You like music, ___?</h3>
+      <label><input type="radio" name="q12" value="1"> don't you</label>
+      <label><input type="radio" name="q12" value="0"> do you</label>
+      <label><input type="radio" name="q12" value="0"> aren't you</label>
+      <label><input type="radio" name="q12" value="0"> are you</label>
+    </div>
+
+    <!-- Câu 13 Toán (căn thức) -->
+    <div class="question">
+      <h3>13. √(25 + 144) = ?</h3>
+      <label><input type="radio" name="q13" value="1"> 13</label>
+      <label><input type="radio" name="q13" value="0"> 169</label>
+      <label><input type="radio" name="q13" value="0"> 11</label>
+      <label><input type="radio" name="q13" value="0"> 5</label>
+    </div>
+
+    <!-- Câu 14 Anh (bị động) -->
+    <div class="question">
+      <h3>14. This house ___ in 2005.</h3>
+      <label><input type="radio" name="q14" value="1"> was built</label>
+      <label><input type="radio" name="q14" value="0"> built</label>
+      <label><input type="radio" name="q14" value="0"> is built</label>
+      <label><input type="radio" name="q14" value="0"> builds</label>
+    </div>
+
+    <!-- Câu 15 Toán (dãy số cộng) -->
+    <div class="question">
+      <h3>15. Số hạng thứ 6 của dãy số cộng: a1 = 5, d = 3 là?</h3>
+      <label><input type="radio" name="q15" value="1"> 20</label>
+      <label><input type="radio" name="q15" value="0"> 17</label>
+      <label><input type="radio" name="q15" value="0"> 23</label>
+      <label><input type="radio" name="q15" value="0"> 8</label>
+    </div>
+
+    <!-- Câu 16 Anh (từ trái nghĩa) -->
+    <div class="question">
+      <h3>16. Từ trái nghĩa của "expensive" là?</h3>
+      <label><input type="radio" name="q16" value="1"> cheap</label>
+      <label><input type="radio" name="q16" value="0"> costly</label>
+      <label><input type="radio" name="q16" value="0"> dear</label>
+      <label><input type="radio" name="q16" value="0"> high</label>
+    </div>
+
+    <!-- Câu 17 Toán (cos 30°) -->
+    <div class="question">
+      <h3>17. cos 30° bằng?</h3>
+      <label><input type="radio" name="q17" value="1"> √3/2</label>
+      <label><input type="radio" name="q17" value="0"> 1/2</label>
+      <label><input type="radio" name="q17" value="0"> 1</label>
+      <label><input type="radio" name="q17" value="0"> √2/2</label>
+    </div>
+
+    <!-- Câu 18 Anh (câu tường thuật) -->
+    <div class="question">
+      <h3>18. She said: "I am happy." → She said that she ___ happy.</h3>
+      <label><input type="radio" name="q18" value="1"> was</label>
+      <label><input type="radio" name="q18" value="0"> is</label>
+      <label><input type="radio" name="q18" value="0"> has been</label>
+      <label><input type="radio" name="q18" value="0"> will be</label>
+    </div>
+
+    <!-- Câu 19 Toán (diện tích hình tròn - π=3.14) -->
+    <div class="question">
+      <h3>19. Bán kính hình tròn là 5 cm. Diện tích là? (lấy π ≈ 3.14)</h3>
+      <label><input type="radio" name="q19" value="1"> 78.5 cm²</label>
+      <label><input type="radio" name="q19" value="0"> 31.4 cm²</label>
+      <label><input type="radio" name="q19" value="0"> 15.7 cm²</label>
+      <label><input type="radio" name="q19" value="0"> 25 cm²</label>
+    </div>
+
+    <button type="button" onclick="checkAnswers()">NỘP BÀI🎆</button>
+  </form>
+
+  <div id="result"></div>
+</div>
+
+<div id="celebration">
+  <canvas id="fireworks" class="fireworks"></canvas>
+  <div id="celeb-content">
+    <h1>CHÚC MỪNG NĂM MỚI !!! 🎇✨💥 BÍNH NGỌ NĂM HÝ ĐẬU LÝ!!!</h1>
+
+    <div class="ready-wish">
+      <p>Chúc Phương Anh (vợ tui) năm mới vui vẻ!</p>
+      <p style="font-weight:bold; font-size:1.8rem; margin:20px 0;">Năm mới chúc vợ:</p>
+      <ul style="list-style:none; text-align:left; max-width:750px; margin:0 auto; padding-left:0;">
+        <li>Sức khỏe dồi dào, sẽ ngủ sớm và ăn uống đầy đủ!</li>
+        <li>Chúc vợ năm mới vạn sự như, ý trăm sự như mơ và tỉ điều bất ngờ!</li>
+        <li>Chúc vợ ngày nào cũng vui vẻ hạnh phúc mãi lun!</li>
+        <li>Chúc vợ học ngày càng giỏi hơn nửa với tiếng anh nè! Sau này sẽ được 9.0 ielts và có giải ba hoặc nhì hsg cấp quốc gia nè</li>
+        <li>Chúc vợ sẽ được mọi ngươi yêu thương và yêu quý hơn nửa nè, cha mẹ sẽ cho đi và học tại trường THPT chuyên Lý Tự Trọng nè!</li>
+      </ul>
+      <p style="margin-top:25px; font-style:italic;">Chúc một năm mới khởi đầu thuận lợi, giữa năm rực rỡ, cuối năm viên mãn nha VỢ! ❤️</p>
+    </div>
+
+    <p style="font-size:1.8rem; animation: glow 2s infinite alternate; margin-top:50px;">
+      Happy New Year ! Chúc vợ thi đỗ trường THPT chuyên Lý Tự Trọng và được học tập tại đó nho! năm nay bứt phá hết mình nhaaaa!!! 🎉🔥
+    </p>
+  </div>
+</div>
+
+<script>
+// Đáp án đúng (tất cả value="1" là đúng)
+const correctAnswers = Array(19).fill(1);
+
+function checkAnswers() {
+  let score = 0;
+  const form = document.getElementById("quiz-form");
+
+  for(let i = 1; i <= 19; i++) {
+    const selected = form.querySelector(`input[name="q${i}"]:checked`);
+    if(selected && parseInt(selected.value) === correctAnswers[i-1]) {
+      score++;
+    }
+  }
+
+  document.getElementById("result").innerHTML = 
+    `Bạn đúng <span style="color:gold;font-size:3rem;">${score}/19</span> câu! Siêu đỉnh luôn Quy ơi! 🎯`;
+
+  document.getElementById("quiz-container").style.display = "none";
+  document.getElementById("celebration").style.display = "block";
+
+  launchFireworks();
+  shootConfetti();
+  setInterval(shootConfetti, 1200);
+}
+
+function shootConfetti() {
+  confetti({
+    particleCount: 220,
+    spread: 110,
+    startVelocity: 55,
+    origin: { y: 0.6 },
+    colors: ['#ff0000','#00ff00','#0000ff','#ffff00','#ff00ff','#00ffff','#ff9900','#ff69b4']
+  });
+}
+
+function launchFireworks() {
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  let fireworks = [];
+
+  class Firework {
+    constructor() {
+      this.x = Math.random() * canvas.width;
+      this.y = canvas.height;
+      this.targetY = Math.random() * (canvas.height * 0.35);
+      this.speed = Math.random() * 6 + 9;
+      this.color = `hsl(${Math.random()*360}, 100%, 60%)`;
+      this.exploded = false;
+      this.particles = [];
+    }
+    update() {
+      if (!this.exploded) {
+        this.y -= this.speed;
+        if (this.y <= this.targetY) this.explode();
+      } else {
+        this.particles.forEach(p => p.update());
+        this.particles = this.particles.filter(p => p.alpha > 0);
+      }
+    }
+    draw() {
+      if (!this.exploded) {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 5, 0, Math.PI*2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      } else {
+        this.particles.forEach(p => p.draw());
+      }
+    }
+    explode() {
+      this.exploded = true;
+      for(let i = 0; i < 120; i++) {
+        this.particles.push(new Particle(this.x, this.y, this.color));
+      }
+      shootConfetti();
+    }
+  }
+
+  class Particle {
+    constructor(x, y, color) {
+      this.x = x; this.y = y;
+      this.speedX = Math.random() * 16 - 8;
+      this.speedY = Math.random() * 16 - 8;
+      this.size = Math.random() * 7 + 3;
+      this.color = color;
+      this.alpha = 1;
+      this.gravity = 0.12;
+      this.friction = 0.96;
+    }
+    update() {
+      this.speedY += this.gravity;
+      this.speedX *= this.friction;
+      this.speedY *= this.friction;
+      this.x += this.speedX;
+      this.y += this.speedY;
+      this.alpha -= 0.012;
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.alpha;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+      ctx.fillStyle = this.color;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  function animate() {
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    if (Math.random() < 0.12) fireworks.push(new Firework());
+
+    fireworks = fireworks.filter(fw => {
+      fw.update();
+      fw.draw();
+      return !fw.exploded || fw.particles.length > 0;
+    });
+
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+</script>
+</body>
+</html>
